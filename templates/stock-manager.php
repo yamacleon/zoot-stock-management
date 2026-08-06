@@ -111,7 +111,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<input type="date" id="zoot-drawer-eta" name="eta" value="">
 					</label>
 					<div class="zoot-drawer-actions">
-						<button type="submit" id="zoot-drawer-submit" class="button button-primary">Save changes</button>
+						<button type="submit" id="zoot-drawer-submit" class="button button-primary button--blue">Save changes</button>
 						<button type="button" class="button" data-zoot-close>Cancel</button>
 					</div>
 				</form>

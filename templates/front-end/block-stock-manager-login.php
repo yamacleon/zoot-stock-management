@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<input type="password" name="password" id="zoot-login-password" class="zoot-login__input" autocomplete="current-password" required>
 			</label>
 			<p class="zoot-login__message" id="zoot-login-message" aria-live="polite"></p>
-			<button type="submit" class="button button-primary zoot-login__submit" id="zoot-login-submit"><?php esc_html_e( 'Log In', 'zoot-stock-management' ); ?></button>
+			<button type="submit" class="button button--blue zoot-login__submit" id="zoot-login-submit"><?php esc_html_e( 'Log In', 'zoot-stock-management' ); ?></button>
 		</form>
 	</div>
 </div>

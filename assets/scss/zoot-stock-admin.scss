@@ -10,6 +10,8 @@ $zoot-amber-bg: #fff4d6;
 $zoot-amber-fg: #8a6100;
 $zoot-red-bg: #fbe3e3;
 $zoot-red-fg: #a00;
+$zoot-blue: #135e96;
+$zoot-white: #ffffff;
 
 .zoot-summary-controls {
   border: solid 1px $zoot-border;
@@ -398,5 +400,16 @@ $zoot-red-fg: #a00;
       min-width: 110px;
       cursor: pointer;
     }
+  }
+}
+
+.button{
+  &--blue{
+    background-color: $zoot-blue;
+    color: $zoot-white;
+  }
+  &:disabled{
+    opacity: .5;
+    cursor: no-drop;
   }
 }

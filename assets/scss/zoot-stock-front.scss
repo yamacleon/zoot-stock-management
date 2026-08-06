@@ -119,6 +119,9 @@ $zoot-red-fg: #a00;
     &.is-ok{
       color: #0a6b33;
     }
+    &:empty{
+      display: none;
+    }
   }
 
   &__submit{
