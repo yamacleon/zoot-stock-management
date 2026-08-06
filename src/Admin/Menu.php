@@ -16,6 +16,7 @@ final class Menu implements Hookable {
 
     public function registerHooks() : void {
         add_action('admin_menu', [$this, 'registerAdminMenu']);
+        add_action( 'admin_init', [ $this, 'handleSettings' ] );
     }
 
     public function registerAdminMenu(): void {
@@ -64,7 +65,22 @@ final class Menu implements Hookable {
 
     public function renderStockManagerSettings(): void {
 
-        echo 'SETTINGS';
+        include ZOOT_SM_DIR_PATH . 'templates/settings.php';
+    }
+
+    public function handleSettings() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( ! isset( $_POST['zoot_stock_settings'] ) ) {
+			return;
+		}
+
+        if ( isset( $_POST['zoot_staff_redirect'] ) ) {
+			update_option( ZOOT_STOCK_STAFF_REDIRECT_OPTION, sanitize_text_field( wp_unslash( (string) $_POST['zoot_staff_redirect'] ) ) );
+		}
+
+		wp_safe_redirect( add_query_arg( [ 'page' => self::ZSM_MENU_SETTINGS, 'updated' => '1' ], admin_url( 'admin.php' ) ) );
     }
 
 
