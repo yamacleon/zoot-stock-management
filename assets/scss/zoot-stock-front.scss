@@ -122,6 +122,12 @@ $zoot-red-fg: #a00;
   }
 
   &__submit{
-    align-self: flex-start;
+    border: none;
+    font-size: .85rem;
+    height: 36px;
+    padding-inline: 10px;
+    border-radius: 50px;
+    min-width: 110px;
+    cursor: pointer;
   }
 }
