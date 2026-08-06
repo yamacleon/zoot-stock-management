@@ -1,0 +1,1 @@
+console.log("Hello World! (from stock-manager-blocks-blocks block)");

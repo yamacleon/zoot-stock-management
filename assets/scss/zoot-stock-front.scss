@@ -1,0 +1,124 @@
+// Zoot Scooter Stock — front-end status badges (for the scooter builder)
+// Compiled with Vite to assets/dist/zoot-stock-front.min.css.
+
+$zoot-green-bg: #d7f5e3;
+$zoot-green-fg: #0a6b33;
+$zoot-amber-bg: #fff4d6;
+$zoot-amber-fg: #8a6100;
+$zoot-red-bg: #fbe3e3;
+$zoot-red-fg: #a00;
+
+.zoot-stock-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  &--in_stock {
+    background: $zoot-green-bg;
+    color: $zoot-green-fg;
+  }
+
+  &--coming_soon {
+    background: $zoot-amber-bg;
+    color: $zoot-amber-fg;
+  }
+
+  &--unavailable {
+    background: $zoot-red-bg;
+    color: $zoot-red-fg;
+  }
+}
+
+.zoot-stock-eta {
+  font-size: 12px;
+  color: #666;
+}
+
+.zoot-block{
+  padding: 10px;
+
+  table{
+    &.zoot-stock-table{
+      width: 100%;
+      th,
+      td{
+        text-align: left;
+        font-size: .8rem;
+        &.zoot-col-status{
+          > span{
+            margin: 0px;
+          }
+        }
+      }
+    }
+    .zoot-loading{
+      text-align: center;
+    }
+  }
+}
+
+.zoot-login{
+  max-width: 100%;
+  margin: 0 auto;
+  height: 95vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__card{
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    min-width: 420px;
+    max-width: 100%;
+  }
+
+  &__title{
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+  }
+
+  &__intro{
+    margin: 0 0 16px;
+    color: #666;
+  }
+
+  &__form{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__input{
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  &__message{
+    min-height: 20px;
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+
+    &.is-error{
+      color: #a00;
+    }
+
+    &.is-ok{
+      color: #0a6b33;
+    }
+  }
+
+  &__submit{
+    align-self: flex-start;
+  }
+}

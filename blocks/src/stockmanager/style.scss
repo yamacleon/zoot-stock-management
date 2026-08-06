@@ -1,0 +1,20 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-zoot-stock-manager-blocks-stock-manager {
+	padding: 1rem;
+	border: solid 1px #ccc;
+	min-height: 150px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+
+	.block-preview{
+		width: 100%;
+	}
+}
