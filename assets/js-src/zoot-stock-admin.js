@@ -22,6 +22,9 @@ import '../scss/zoot-stock-admin.scss';
 	var STORAGE_KEY = 'zoot-stock-location';
 	var inventory = null; // { locations: [], rows: [] }
 	var editing = null; // { row, tr } while the edit drawer is open
+	var fullRows = []; // last loaded, unfiltered inventory rows
+	var activeModel = ''; // '' = all models
+	var activeStatus = ''; // '' = all statuses
 
 	function el(tag, className, text) {
 		var node = document.createElement(tag);
@@ -58,9 +61,11 @@ import '../scss/zoot-stock-admin.scss';
 			tr.className = 'first-in-model';
 		}
 
-		tr.appendChild(el('td', 'zoot-col-model', row.productName || DASH));
+		console.log('row table ', row);
 
-		var colourTd = el('td', 'zoot-col-colour', row.colour || DASH);
+		tr.appendChild(el('td', 'zoot-col-model', row.productName || DASH));
+		var variationData = row.colour+' #'+row.variationId;
+		var colourTd = el('td', 'zoot-col-colour', variationData || DASH);
 		tr.appendChild(colourTd);
 
 		tr.appendChild(el('td', 'num', String(row.availableQuantity || 0)));
@@ -129,6 +134,91 @@ import '../scss/zoot-stock-admin.scss';
 		setText('zoot-count-in_stock', String(totals.in_stock));
 		setText('zoot-count-coming_soon', String(totals.coming_soon));
 		setText('zoot-count-unavailable', String(totals.unavailable));
+	}
+
+	function filterRows() {
+		return fullRows.filter(function (row) {
+			if (activeModel && row.productName !== activeModel) {
+				return false;
+			}
+			if (activeStatus && (row.stockStatus || 'unavailable') !== activeStatus) {
+				return false;
+			}
+			return true;
+		});
+	}
+
+	function applyFilters() {
+		renderFilters();
+		render(filterRows());
+	}
+
+	function uniqueFilterValues(key) {
+		var seen = {};
+		fullRows.forEach(function (row) {
+			var value = key === 'status' ? (row.stockStatus || 'unavailable') : (row.productName || '');
+			if (value) {
+				seen[value] = true;
+			}
+		});
+		return Object.keys(seen);
+	}
+
+	function renderModelButtons() {
+		var container = document.getElementById('zoot-model-buttons');
+		if (!container) {
+			return;
+		}
+		container.textContent = '';
+
+		var allBtn = el('button', 'zoot-button' + (activeModel === '' ? ' zoot-button--active' : ''), 'All Models');
+		allBtn.type = 'button';
+		allBtn.addEventListener('click', function () {
+			activeModel = '';
+			applyFilters();
+		});
+		container.appendChild(allBtn);
+
+		uniqueFilterValues('model').forEach(function (model) {
+			var btn = el('button', 'zoot-button' + (activeModel === model ? ' zoot-button--active' : ''), model);
+			btn.type = 'button';
+			btn.addEventListener('click', function () {
+				activeModel = activeModel === model ? '' : model;
+				applyFilters();
+			});
+			container.appendChild(btn);
+		});
+	}
+
+	function renderStatusButtons() {
+		var container = document.getElementById('zoot-status-buttons');
+		if (!container) {
+			return;
+		}
+		container.textContent = '';
+
+		var allBtn = el('button', 'zoot-button' + (activeStatus === '' ? ' zoot-button--active' : ''), 'All Statuses');
+		allBtn.type = 'button';
+		allBtn.addEventListener('click', function () {
+			activeStatus = '';
+			applyFilters();
+		});
+		container.appendChild(allBtn);
+
+		uniqueFilterValues('status').forEach(function (status) {
+			var btn = el('button', 'zoot-button' + (activeStatus === status ? ' zoot-button--active' : ''), LABELS[status] || status);
+			btn.type = 'button';
+			btn.addEventListener('click', function () {
+				activeStatus = activeStatus === status ? '' : status;
+				applyFilters();
+			});
+			container.appendChild(btn);
+		});
+	}
+
+	function renderFilters() {
+		renderModelButtons();
+		renderStatusButtons();
 	}
 
 	function setText(id, value) {
@@ -397,10 +487,16 @@ import '../scss/zoot-stock-admin.scss';
 				if (!payload || !payload.success || !payload.data) {
 					throw new Error('Unexpected inventory response.');
 				}
-				render(payload.data.rows || []);
+				fullRows = payload.data.rows || [];
+				activeModel = '';
+				activeStatus = '';
+				renderFilters();
+				render(filterRows());
 				setStatus('Current stocks data for ' + location.name + '.', false);
 			})
 			.catch(function (err) {
+				fullRows = [];
+				renderFilters();
 				setStatus('Could not load inventory for ' + location.name + ' (' + err.message + ').', true);
 				render([]);
 			});

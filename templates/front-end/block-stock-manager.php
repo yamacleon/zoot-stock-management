@@ -25,6 +25,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="zoot-summary-controls">
 			<div class="zoot-summary-controls-inner">
 				<div class="zoot-stock-locations zoot-buttons" id="zoot-location-pills"></div>
+				<div class="zoot-filter-cloud">
+					<div class="zoot-filter-cloud__group">
+						<span class="zoot-filter-cloud__label">Models</span>
+						<div class="zoot-buttons" id="zoot-model-buttons"></div>
+					</div>
+					<div class="zoot-filter-cloud__group">
+						<span class="zoot-filter-cloud__label">Status</span>
+						<div class="zoot-buttons" id="zoot-status-buttons"></div>
+					</div>
+				</div>
 				<div class="zoot-stock-cards">
 					<div class="zoot-stock-card">
 						<span class="zoot-stock-card-num" id="zoot-total-current">&mdash;</span>
